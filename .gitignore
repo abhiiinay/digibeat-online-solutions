@@ -1,0 +1,52 @@
+# --- Secrets & server files (NEVER commit) ---
+wp-config.php
+.env
+.env.*
+.ftpquota
+.well-known/
+
+# --- Logs & local backup folders/files ---
+error_log
+*.log
+before_files/
+digibeatsite/
+*.bk.php
+*.bak
+*.sql
+*.zip
+
+# --- WordPress core ---
+/wp-admin/
+/wp-includes/
+/index.php
+/license.txt
+/readme.html
+/xmlrpc.php
+/wp-activate.php
+/wp-blog-header.php
+/wp-comments-post.php
+/wp-config-sample.php
+/wp-cron.php
+/wp-links-opml.php
+/wp-load.php
+/wp-login.php
+/wp-mail.php
+/wp-settings.php
+/wp-signup.php
+/wp-trackback.php
+
+# --- WordPress generated / heavy folders ---
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+wp-content/upgrade-temp-backup/
+wp-content/plugins/
+wp-content/mu-plugins/
+
+# --- OS & editor files ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
+

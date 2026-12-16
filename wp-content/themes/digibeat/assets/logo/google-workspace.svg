@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <clipPath id="gwClip">
+      <rect width="128" height="128" rx="28"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#gwClip)">
+    <!-- Blue top bar -->
+    <path fill="#4285F4" d="M0 0h96v44H0z"/>
+    <!-- Red right bar -->
+    <path fill="#EA4335" d="M84 0h44v96H84z"/>
+    <!-- Yellow bottom bar -->
+    <path fill="#FBBC04" d="M32 84h96v44H32z"/>
+    <!-- Green left bar -->
+    <path fill="#34A853" d="M0 32h44v96H0z"/>
+    <!-- Overlap shadows for authentic dimensional look -->
+    <path fill="#2B6CB0" opacity="0.2" d="M0 32l44 12V44H0z"/>
+    <path fill="#C53030" opacity="0.2" d="M84 0h12l-12 44V0z"/>
+    <path fill="#D69E2E" opacity="0.2" d="M84 84l44 12v-12H84z"/>
+    <path fill="#276749" opacity="0.2" d="M32 84v12l12-12H32z"/>
+    <!-- Center white square -->
+    <rect x="44" y="44" width="40" height="40" fill="#FFFFFF"/>
+  </g>
+</svg>

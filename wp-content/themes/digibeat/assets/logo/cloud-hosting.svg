@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="cloudGrad" x1="12" y1="12" x2="52" y2="44" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="serverGrad" x1="18" y1="40" x2="46" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0EA5E9"/>
+      <stop offset="1" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+  <!-- Cloud Body -->
+  <path d="M47.5 38.5C52.1944 38.5 56 34.6944 56 30C56 25.5683 52.607 21.9284 48.2778 21.5454C47.2882 14.5199 41.2721 9.16669 34 9.16669C28.026 9.16669 22.9099 12.8378 20.8038 18.0673C19.728 17.5954 18.5447 17.3334 17.3 17.3334C12.1637 17.3334 8 21.4971 8 26.6334C8 27.2483 8.05972 27.8492 8.17387 28.4308C4.54922 29.8772 2 33.3934 2 37.5C2 42.7467 6.25329 47 11.5 47H47.5C52.1944 47 56 43.1944 56 38.5" fill="url(#cloudGrad)" opacity="0.15"/>
+  <path d="M46 36C50.4183 36 54 32.4183 54 28C54 23.8244 50.7981 20.3976 46.7179 20.0365C45.7854 13.4183 40.1172 8.375 33.25 8.375C27.6209 8.375 22.7997 11.8335 20.8152 16.7601C19.8016 16.3155 18.6868 16.0688 17.5125 16.0688C12.6732 16.0688 8.75 19.9919 8.75 24.8313C8.75 25.4106 8.80626 25.9768 8.91381 26.5247C5.49884 27.8875 3.09375 31.1998 3.09375 35.0625C3.09375 40.0055 7.09765 44.0094 12.0406 44.0094H46C50.4183 44.0094 54 40.4277 54 36" stroke="#2563EB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Server Rack Plate -->
+  <rect x="18" y="38" width="28" height="18" rx="4" fill="#0F172A" stroke="#3B82F6" stroke-width="2.5"/>
+  <line x1="24" y1="44" x2="36" y2="44" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+  <line x1="24" y1="50" x2="32" y2="50" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="41" cy="44" r="1.5" fill="#10B981"/>
+  <circle cx="41" cy="50" r="1.5" fill="#38BDF8"/>
+</svg>

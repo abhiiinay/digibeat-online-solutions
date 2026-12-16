@@ -1,0 +1,34 @@
+/*
+
+Theme Name: DigiBeat
+
+Theme URI: https://digibeat.com
+
+Author: DigiBeat
+
+Author URI: https://digibeat.com
+
+Description: Custom DigiBeat agency theme.
+
+Version: 1.0
+
+License: GNU General Public License v2 or later
+
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Text Domain: digibeat
+
+*/
+
+
+
+/* This file is required by WordPress to recognize the theme.
+
+   Your actual site styling lives in /assets/css/style.css,
+
+   which is loaded separately via functions.php. Leave this
+
+   file's contents as-is unless you specifically want to add
+
+   WordPress-admin-only styles here. */
+
