@@ -51,9 +51,28 @@ if (!function_exists('db_is_active_wp')) {
   body { padding-top: var(--hdr-h); }
 
   /* Logo */
+  .db-header .db-logo {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    padding-top: 11px !important;
+    overflow: visible !important;
+  }
   .db-header .db-logo__img {
-    height: 40px !important;
+    height: 46px !important;
     width: auto !important;
+  }
+  .db-header .db-logo__xmas-cap {
+    position: absolute;
+    top: -6px;
+    left: -11px;
+    width: 40px;
+    height: 32px;
+    transform: rotate(-10deg);
+    transform-origin: center center;
+    pointer-events: none;
+    z-index: 2;
+    filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.22));
   }
 
   /* Fixed header */
@@ -614,6 +633,25 @@ if (!function_exists('db_is_active_wp')) {
   <div class="db-header__inner">
 
     <a href="<?php echo esc_url(home_url('/')); ?>" class="db-logo" aria-label="Digibeat home">
+      <svg class="db-logo__xmas-cap" viewBox="0 0 64 58" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="dbXmasRed" x1="18" y1="8" x2="50" y2="38" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#EF4444"/>
+            <stop offset="55%" stop-color="#DC2626"/>
+            <stop offset="100%" stop-color="#991B1B"/>
+          </linearGradient>
+          <linearGradient id="dbXmasFur" x1="16" y1="30" x2="56" y2="44" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="100%" stop-color="#E2E8F0"/>
+          </linearGradient>
+        </defs>
+        <!-- Red hat curving slightly to the left (shorter drape) -->
+        <path d="M53 33C50 16 38 7 24 9C16 10 11 15 10 22L18 24C20 19 23 17 26 17C22 21 20 27 20 33H53Z" fill="url(#dbXmasRed)"/>
+        <!-- Fluffy white brim tilted along top-left corner of D -->
+        <rect x="17" y="31" width="39" height="11" rx="5.5" fill="url(#dbXmasFur)" stroke="#CBD5E1" stroke-width="1"/>
+        <!-- White pom-pom higher on the left -->
+        <circle cx="11" cy="23" r="6" fill="url(#dbXmasFur)" stroke="#CBD5E1" stroke-width="1"/>
+      </svg>
       <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/DigiBeat-logo.png'); ?>" alt="Digibeat" class="db-logo__img">
     </a>
 
