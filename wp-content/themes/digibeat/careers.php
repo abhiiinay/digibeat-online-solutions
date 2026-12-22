@@ -1,4 +1,4 @@
-<?php
+md<?php
 /**
  * careers.php
  * "Careers at Digibeat" page — v7 (light job cards, consent tick box, mobile fixes).
@@ -181,11 +181,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cr_apply'])) {
         $cr_reply(false, 'Please check the highlighted fields.', $cr_errors);
     }
 
-    // 5. Keep a temporary copy with a readable name so it attaches properly
-    $cr_tmp_dir  = get_temp_dir();
+    // 5. Keep a temporary copy inside wp-content/uploads/cr-tmp (avoids /tmp open_basedir issues)
+    $cr_upload  = wp_upload_dir();
+    $cr_tmp_dir = (!empty($cr_upload['basedir']) && wp_mkdir_p(trailingslashit($cr_upload['basedir']) . 'cr-tmp'))
+        ? trailingslashit($cr_upload['basedir']) . 'cr-tmp'
+        : get_temp_dir();
     $cr_tmp_name = wp_unique_filename($cr_tmp_dir, sanitize_file_name('CV-' . $cr_name . '.' . $cr_cv_ext));
     $cr_tmp_path = trailingslashit($cr_tmp_dir) . $cr_tmp_name;
-    if (!move_uploaded_file($cr_file['tmp_name'], $cr_tmp_path)) {
+    if (!move_uploaded_file($cr_file['tmp_name'], $cr_tmp_path) || !is_readable($cr_tmp_path)) {
         $cr_reply(false, 'We couldn’t process your CV. Please try again.');
     }
 
@@ -215,10 +218,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cr_apply'])) {
         'Reply-To: ' . $cr_reply_name . ' <' . $cr_email . '>',
     ];
 
+    $cr_from_name = function () {
+        return 'Job Application';
+    };
+    add_filter('wp_mail_from_name', $cr_from_name, 20);
+
+    $cr_mail_err = '';
+    $cr_on_mail_fail = function ($wp_error) use (&$cr_mail_err) {
+        if (is_wp_error($wp_error)) {
+            $cr_mail_err = $wp_error->get_error_message();
+        }
+    };
+    add_action('wp_mail_failed', $cr_on_mail_fail);
     $cr_sent = wp_mail($cr_jobs_email, $cr_subject, $cr_body, $cr_headers, [$cr_tmp_path]);
+    remove_action('wp_mail_failed', $cr_on_mail_fail);
+    remove_filter('wp_mail_from_name', $cr_from_name, 20);
     @unlink($cr_tmp_path);
 
     if (!$cr_sent) {
+        $cr_log_line = '[' . gmdate('Y-m-d H:i:s') . ' UTC] [Careers Apply] wp_mail failed for ' . $cr_email . ' | SMTP_PASS defined: ' . (defined('DIGIBEAT_SMTP_PASS') && DIGIBEAT_SMTP_PASS !== '' ? 'yes' : 'no') . ' | Error: ' . $cr_mail_err;
+        error_log($cr_log_line);
+        @file_put_contents(WP_CONTENT_DIR . '/careers-error.log', $cr_log_line . PHP_EOL, FILE_APPEND);
         $cr_reply(false, 'We couldn’t send your application just now. Please try again in a few minutes, or reach us through the contact page.');
     }
     $cr_reply(true, 'Thank you. Your application has been sent.');

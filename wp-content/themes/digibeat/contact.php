@@ -175,9 +175,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             add_filter('wp_mail_from', function($from_email) use ($SMTP_USERNAME) {
                 return $SMTP_USERNAME;
             });
-            add_filter('wp_mail_from_name', function($from_name) use ($COMPANY_NAME) {
-                return $COMPANY_NAME . ' Contact Form';
-            });
         }
 
         $reply_name = trim(preg_replace('/[\r\n<>",]+/', ' ', "$first_name $last_name"));
@@ -186,8 +183,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             'Reply-To: ' . ($reply_name !== '' ? $reply_name . ' <' . clean_header_value($email) . '>' : clean_header_value($email)),
         ];
 
+        $contact_from_name = function() {
+            return 'Contact Enquiry';
+        };
+        add_filter('wp_mail_from_name', $contact_from_name, 20);
+
         // Send notification to admin using WordPress's native wp_mail function
         $sent = wp_mail($RECIPIENT_EMAIL, $subject, $body, $headers);
+        remove_filter('wp_mail_from_name', $contact_from_name, 20);
         $mailError = $sent ? "" : "wp_mail returned false";
 
         if ($sent) {

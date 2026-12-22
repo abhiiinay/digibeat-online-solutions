@@ -1528,7 +1528,12 @@ function digibeat_handle_health_check() {
         'Reply-To: ' . $clean_name . ' <' . $clean_email . '>',
     );
 
+    $hc_from_name = function() {
+        return 'Website Health Check';
+    };
+    add_filter('wp_mail_from_name', $hc_from_name, 20);
     $sent = wp_mail($to, $subject, $body, $headers);
+    remove_filter('wp_mail_from_name', $hc_from_name, 20);
 
     if (!$sent) {
         error_log('[Health Check] wp_mail failed for ' . $email);
