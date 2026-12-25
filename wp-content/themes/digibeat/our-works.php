@@ -440,7 +440,7 @@ $active_page = 'case-studies';
     width: 100%;
     aspect-ratio: 3 / 2; /* same shape as the card images (1536 × 1024), so nothing is cropped */
     border-radius: 12px;
-    overflow: hidden;
+    overflow: visible;
     background: var(--cs-panel);
   }
   .cs-card__img img {
@@ -448,6 +448,7 @@ $active_page = 'case-studies';
     height: 100%;
     object-fit: cover;
     object-position: center;
+    border-radius: 12px;
     display: block;
     transition: filter 0.4s ease;
   }
@@ -497,6 +498,7 @@ $active_page = 'case-studies';
     position: absolute;
     right: 0;
     bottom: 0;
+    z-index: 3;
     width: calc(var(--notch) - 12px);
     height: calc(var(--notch) - 12px);
     border-radius: 10px;

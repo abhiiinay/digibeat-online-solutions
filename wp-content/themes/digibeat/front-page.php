@@ -1083,6 +1083,19 @@ $dbh = [
     'features'       => ['Doctor search', 'Online booking', 'WhatsApp', 'Google visibility'],
 ];
 
+// Hero slide 2 — website development for businesses.
+$dbh2 = [
+    'title_lead'     => 'Business websites built in Kerala',
+    'title_accent'   => 'to turn visitors into customers',
+    'subheadline'    => 'We design, build and host websites for companies across Kerala, the Gulf and the UK. You approve every design, and we test every page on real phones before launch.',
+    'primary_text'   => 'Get a website quote',
+    'primary_url'    => home_url('/contact/'),
+    'secondary_text' => 'See our websites',
+    'secondary_url'  => home_url('/our-works/'),
+    'note'           => 'Websites start from ₹35,000.',
+    'features'       => ['Custom design', 'Mobile friendly', 'SEO ready', 'Hosting and care'],
+];
+
 if (!function_exists('dbh_e')) {
     function dbh_e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
 }
@@ -1097,6 +1110,10 @@ $dbh_icons = [
     'Online booking'    => '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4"/>',
     'WhatsApp'          => '<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/>',
     'Google visibility' => '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M8 11.5l2 2 4-4"/>',
+    'Custom design'     => '<path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+    'Mobile friendly'   => '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
+    'SEO ready'         => '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
+    'Hosting and care'  => '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
 ];
 $dbh_ecg = 'M0 44 H260 l14 -6 l12 6 h14 l6 8 l9 -38 l9 36 l6 -6 h18 q12 -12 24 0 H720 l14 -6 l12 6 h14 l6 8 l9 -38 l9 36 l6 -6 h18 q12 -12 24 0 H1150 l14 -6 l12 6 h14 l6 8 l9 -38 l9 36 l6 -6 h18 q12 -12 24 0 H1440';
 ?>
@@ -1216,6 +1233,33 @@ $dbh_ecg = 'M0 44 H260 l14 -6 l12 6 h14 l6 8 l9 -38 l9 36 l6 -6 h18 q12 -12 24 0
     .dbh-btns .dbh-btn{flex:1 1 100%;justify-content:center}
   }
 
+  /* ── Hero slider ── */
+  .dbh-slides{display:grid;width:100%;position:relative;z-index:2;touch-action:pan-y}
+  /* the waiting slide stays painted (almost invisible) so it is ready to move without a hitch */
+  .dbh-slide{grid-area:1/1;min-width:0;display:flex;align-items:center;opacity:.001;pointer-events:none;will-change:transform,opacity;backface-visibility:hidden}
+  .dbh-slide.is-active{opacity:1;pointer-events:auto}
+  .dbh-slide:not(.is-active) *{animation-play-state:paused !important}
+  .dbh-slide + .dbh-slide .dbh-appear{animation:none}
+  .dbh-slides .dbh-card{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}
+
+  /* ── Slide 2: 3D laptop ── */
+  .dbh-build::before{content:"";position:absolute;inset:4% 3%;background:radial-gradient(closest-side,rgba(91,123,247,.26),rgba(91,123,247,.1) 62%,transparent);pointer-events:none}
+  @media (min-width:1081px){.dbh-copy h2.dbh-title{max-width:620px}}
+  .dbh-build .dbh-card,.dbh-build .dbh-card-pos--c .dbh-card{width:248px}
+  .dbh-build .dbh-card-pos--a{top:0;left:-4%}
+  .dbh-build .dbh-card-pos--b{top:auto;bottom:1%;right:-2%}
+  .dbh-build .dbh-card-pos--c{bottom:1%;left:-4%}
+  .dbh-url{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #DCE3EE;border-radius:999px;background:#fff;font-size:13px;color:var(--dbh-ink)}
+  @media (min-width:641px) and (max-width:1080px){
+    .dbh-build .dbh-card-pos--a,.dbh-build .dbh-card-pos--c{left:0}
+    .dbh-build .dbh-card-pos--b{right:0}
+  }
+  @media (max-width:640px){
+    .dbh-slide{align-items:flex-start}
+  }
+  @media (prefers-reduced-motion:reduce){
+  }
+
   /* ── Infinite Ticker Bar Styles ── */
   .dh-ticker-bar {
     position: absolute;
@@ -1263,7 +1307,11 @@ $dbh_ecg = 'M0 44 H260 l14 -6 l12 6 h14 l6 8 l9 -38 l9 36 l6 -6 h18 q12 -12 24 0
     100% { transform: translate3d(-50%, 0, 0); }
   }
 </style>
-<section class="dbh-hero" id="home" aria-labelledby="dbh-title">
+<section class="dbh-hero" id="home" aria-labelledby="dbh-title" aria-roledescription="carousel">
+  <div class="dbh-slides" id="dbhSlides">
+
+  <!-- SLIDE 1 · Healthcare -->
+  <div class="dbh-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 2">
   <div class="dbh-wrap">
     <div class="dbh-grid">
 
@@ -1352,6 +1400,91 @@ $dbh_ecg = 'M0 44 H260 l14 -6 l12 6 h14 l6 8 l9 -38 l9 36 l6 -6 h18 q12 -12 24 0
 
     </div>
   </div>
+  </div>
+
+  <!-- SLIDE 2 · Website development -->
+  <div class="dbh-slide" role="group" aria-roledescription="slide" aria-label="2 of 2" inert>
+  <div class="dbh-wrap">
+    <div class="dbh-grid">
+
+      <div class="dbh-copy">
+        <h2 class="dbh-title dbh-appear dbh-d1"><?php echo dbh_e($dbh2['title_lead']); ?> <span><?php echo dbh_e($dbh2['title_accent']); ?></span></h2>
+
+        <p class="dbh-sub dbh-appear dbh-d2 hidden md:block"><?php echo dbh_e($dbh2['subheadline']); ?></p>
+
+        <div class="dbh-ctas dbh-appear dbh-d3">
+          <div class="dbh-btns">
+            <a class="dbh-btn dbh-btn--primary" href="<?php echo esc_url($dbh2['primary_url']); ?>"><?php echo dbh_e($dbh2['primary_text']); ?>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="dbh-btn dbh-btn--ghost" href="<?php echo esc_url($dbh2['secondary_url']); ?>"><?php echo dbh_e($dbh2['secondary_text']); ?></a>
+          </div>
+          <p class="dbh-note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00A854" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <?php echo dbh_e($dbh2['note']); ?>
+          </p>
+        </div>
+
+        <ul class="dbh-features dbh-appear dbh-d4">
+          <?php foreach ($dbh2['features'] as $dbh_f): ?>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B5BF5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><?php echo isset($dbh_icons[$dbh_f]) ? $dbh_icons[$dbh_f] : '<circle cx="12" cy="12" r="4"/>'; ?></svg>
+            <?php echo dbh_e($dbh_f); ?>
+          </li>
+          <?php endforeach; ?>
+        </ul>
+      </div>
+
+      <div class="dbh-stage dbh-build" data-dbh-build>
+        <canvas class="dbh-canvas" aria-hidden="true"></canvas>
+
+        <!-- 01 · Design -->
+        <div class="dbh-card-pos dbh-card-pos--a dbh-appear dbh-d3">
+          <div class="dbh-card dbh-float-1">
+            <div class="dbh-step dbh-mono"><b>01</b>You see the design</div>
+            <p class="dbh-bubble">Home page design is ready. Shall we build it?</p>
+            <span class="dbh-reply">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              Approved
+            </span>
+          </div>
+        </div>
+
+        <!-- 03 · Live -->
+        <div class="dbh-card-pos dbh-card-pos--b dbh-appear dbh-d5">
+          <div class="dbh-card dbh-float-2">
+            <div class="dbh-step dbh-mono"><b>03</b>Website goes live</div>
+            <div class="dbh-url dbh-mono">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              yourbusiness.in
+            </div>
+            <div class="dbh-reminder">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3B5BF5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              New enquiry from your website
+            </div>
+          </div>
+        </div>
+
+        <!-- 02 · Test -->
+        <div class="dbh-card-pos dbh-card-pos--c dbh-appear dbh-d4">
+          <div class="dbh-card dbh-float-3">
+            <div class="dbh-step dbh-mono"><b>02</b>We build and test</div>
+            <div class="dbh-confirm">
+              <span class="dbh-confirm-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span>
+              <div>
+                <strong>Tested on real phones</strong>
+                <small>Every page, before launch</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  </div>
+
+  </div><!-- /.dbh-slides -->
 
   <div class="dbh-ecg" aria-hidden="true">
     <svg viewBox="0 0 1440 72" preserveAspectRatio="none" fill="none">
@@ -1605,14 +1738,14 @@ $dbh_ecg = 'M0 44 H260 l14 -6 l12 6 h14 l6 8 l9 -38 l9 36 l6 -6 h18 q12 -12 24 0
 
     function loop() {
       raf = 0;
-      if (!visible || document.hidden) return;
+      if (!visible || document.hidden || stage.__dbhRest) return;
       time += Math.min(clock.getDelta(), 0.05);
       render();
       raf = requestAnimationFrame(loop);
     }
     function start() {
       if (reduce) { render(); return; }
-      if (!raf && visible && !document.hidden) { clock.getDelta(); raf = requestAnimationFrame(loop); }
+      if (!raf && visible && !document.hidden && !stage.__dbhRest) { clock.getDelta(); raf = requestAnimationFrame(loop); }
     }
 
     fit();
@@ -1627,6 +1760,7 @@ $dbh_ecg = 'M0 44 H260 l14 -6 l12 6 h14 l6 8 l9 -38 l9 36 l6 -6 h18 q12 -12 24 0
       }, { threshold: 0.01 }).observe(stage);
     }
     document.addEventListener('visibilitychange', function () { if (!document.hidden) start(); });
+    stage.addEventListener('dbh:wake', start);
     start();
   }
 
@@ -1642,6 +1776,276 @@ $dbh_ecg = 'M0 44 H260 l14 -6 l12 6 h14 l6 8 l9 -38 l9 36 l6 -6 h18 q12 -12 24 0
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+})();
+</script>
+<script>
+/* Hero slider: moves on every 3s (waits while the mouse is over it), swipe on phones */
+(function () {
+  'use strict';
+  var EVERY = 4000;  // time per slide, in milliseconds
+  var MOVE = 2000;    // length of the slide movement
+  var hero = document.getElementById('home'), box = document.getElementById('dbhSlides');
+  if (!hero || !box) return;
+  var slides = Array.prototype.slice.call(box.querySelectorAll('.dbh-slide'));
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur = 0, moving = false, spent = 0, hold = { hover: false, focus: false, away: false };
+
+  // 3D graphics rest while the slides move, so the movement gets the whole frame
+  function stages(slide, type) {
+    Array.prototype.forEach.call(slide.querySelectorAll('.dbh-stage'), function (st) {
+      if (type === 'rest') st.__dbhRest = true;
+      if (type === 'wake') st.__dbhRest = false;
+      st.dispatchEvent(new Event('dbh:' + type));
+    });
+  }
+
+  function go(i, dir) {
+    i = (i + slides.length) % slides.length;
+    if (i === cur || moving) return;
+    var from = slides[cur], to = slides[i];
+    cur = i; spent = 0;
+    stages(from, 'rest');
+    function done() {
+      moving = false; spent = 0;
+      stages(from, 'reset'); stages(to, 'wake');
+    }
+    from.classList.remove('is-active'); from.inert = true;
+    to.classList.add('is-active'); to.inert = false;
+    if (reduce || !to.animate) return done();
+    moving = true;
+    var opt = { duration: MOVE, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'both' };
+    var a = from.animate([{ opacity: 1, transform: 'translate3d(0,0,0)' }, { opacity: 1, transform: 'translate3d(' + (-100 * dir) + '%,0,0)' }], opt);
+    var b = to.animate([{ opacity: 1, transform: 'translate3d(' + (100 * dir) + '%,0,0)' }, { opacity: 1, transform: 'translate3d(0,0,0)' }], opt);
+    b.onfinish = function () { a.cancel(); b.cancel(); done(); };
+  }
+
+  var tick = performance.now();
+  if (!reduce) setInterval(function () {
+    var now = performance.now(), dt = Math.min(1000, now - tick); tick = now;
+    if (moving || document.hidden || hold.hover || hold.focus || hold.away) return;
+    spent += dt;
+    if (spent >= EVERY - MOVE) go(cur + 1, 1);
+  }, 50);
+
+  box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hold.hover = true; });
+  box.addEventListener('pointerleave', function () { hold.hover = false; });
+  box.addEventListener('focusin', function (e) { hold.focus = e.target.matches(':focus-visible'); });
+  box.addEventListener('focusout', function () { hold.focus = false; });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { hold.away = !en[en.length - 1].isIntersecting; }, { threshold: 0.01 }).observe(hero);
+  }
+
+  // swipe on touch screens; the row of story cards keeps its own sideways scroll
+  var sx = 0, sy = 0, track = false;
+  box.addEventListener('touchstart', function (e) {
+    track = e.touches.length === 1 && !e.target.closest('.hp-hcards');
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+  }, { passive: true });
+  box.addEventListener('touchend', function (e) {
+    if (!track) return;
+    track = false;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { var d = dx < 0 ? 1 : -1; go(cur + d, d); }
+  }, { passive: true });
+})();
+</script>
+<script>
+/* Hero slide 2: a 3D laptop. Website code types itself, then the site goes live. */
+(function () {
+  'use strict';
+  var stage = document.querySelector('[data-dbh-build]');
+  if (!stage) return;
+  var slide = stage.closest('.dbh-slide');
+
+  function init() {
+    var T = window.THREE, canvas = stage.querySelector('.dbh-canvas');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setClearColor(0x000000, 0);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = T.PCFSoftShadowMap;
+
+    var scene = new T.Scene(), camera = new T.PerspectiveCamera(24, 1, 0.1, 60);
+    scene.add(new T.HemisphereLight(0xffffff, 0xd9e2ff, 2.3));
+    var sun = new T.DirectionalLight(0xffffff, 1.9);
+    sun.position.set(-3.4, 6, 4.6); sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 5; sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.02;
+    var sc = sun.shadow.camera; sc.left = -3; sc.right = 3; sc.top = 3; sc.bottom = -3; sc.near = 1; sc.far = 16;
+    scene.add(sun);
+
+    var rig = new T.Group(); scene.add(rig);
+    var mats = {};
+    function mat(hex) { return mats[hex] || (mats[hex] = new T.MeshStandardMaterial({ color: hex, roughness: 0.6, metalness: 0 })); }
+    var WHITE = 0xffffff, INK = 0x16213D, PALE = 0xDCE5FF, BLUE = 0x3B5BF5, SKY = 0x9FB2F8, CYAN = 0x52D6EC, GREEN = 0x00D26A, LEAF = 0x19B66B;
+    function add(parent, geo, hex, x, y, z) {
+      var m = new T.Mesh(geo, mat(hex)); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m;
+    }
+    // rounded box, front face looking at +z; x,y,z = centre
+    function box(parent, x, y, z, w, h, d, r, hex) {
+      var b = Math.min(0.02, d / 4), W = w / 2 - b, H = h / 2 - b; r = Math.min(r, W - 0.001, H - 0.001);
+      var s = new T.Shape();
+      s.moveTo(-W, -H + r); s.lineTo(-W, H - r); s.quadraticCurveTo(-W, H, -W + r, H);
+      s.lineTo(W - r, H); s.quadraticCurveTo(W, H, W, H - r); s.lineTo(W, -H + r); s.quadraticCurveTo(W, -H, W - r, -H);
+      s.lineTo(-W + r, -H); s.quadraticCurveTo(-W, -H, -W, -H + r);
+      var g = new T.ExtrudeGeometry(s, { depth: d - 2 * b, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelSegments: 3, curveSegments: 10 });
+      g.translate(0, 0, -(d - 2 * b) / 2);
+      return add(parent, g, hex, x, y, z);
+    }
+
+    // ---- round base (echoes the globe) with a dotted edge
+    add(rig, new T.CylinderGeometry(2.14, 2.14, 0.12, 96), SKY, 0, -0.17, 0);
+    add(rig, new T.CylinderGeometry(2.1, 2.1, 0.12, 96), 0xF4F7FF, 0, -0.06, 0);
+    var dotPos = [];
+    for (var ring = 0; ring < 9; ring++) {
+      var rr = 0.36 + ring * 0.2, cnt = Math.round(rr * 32);
+      for (var q = 0; q < cnt; q++) { var an = q / cnt * Math.PI * 2; dotPos.push(Math.cos(an) * rr, 0.004, Math.sin(an) * rr); }
+    }
+    var dg = new T.BufferGeometry(); dg.setAttribute('position', new T.Float32BufferAttribute(dotPos, 3));
+    rig.add(new T.Points(dg, new T.PointsMaterial({ color: 0x7F96EE, size: 0.034, sizeAttenuation: true })));
+
+    // ---- laptop
+    var lap = new T.Group(); lap.position.set(0, 0.02, 0.28); lap.scale.setScalar(1.06); rig.add(lap);
+    function flat(parent, x, y, z, w, h, d, r, hex) { var m = box(parent, x, y, z, w, d, h, r, hex); m.rotation.x = -Math.PI / 2; return m; }
+    flat(lap, 0, 0.06, 0, 2.62, 0.12, 1.66, 0.12, 0xE9EEFC);
+    flat(lap, 0, 0.122, -0.16, 2.36, 0.012, 0.84, 0.05, 0xC9D4F2);
+    var keyG = new T.BoxGeometry(0.135, 0.026, 0.115), keys = new T.InstancedMesh(keyG, mat(INK), 70), M = new T.Matrix4(), kn = 0;
+    for (var kr = 0; kr < 5; kr++) for (var kc = 0; kc < 14; kc++) { M.setPosition(-1.066 + kc * 0.164, 0.14, -0.46 + kr * 0.15); keys.setMatrixAt(kn++, M); }
+    lap.add(keys);
+    flat(lap, 0, 0.123, 0.54, 0.76, 0.01, 0.38, 0.04, 0xD3DCF5);
+
+    var lid = new T.Group(); lid.position.set(0, 0.1, -0.8); lid.rotation.x = -0.2; lap.add(lid);
+    box(lid, 0, 0.87, 0, 2.62, 1.7, 0.08, 0.1, INK);
+
+    // screen: a small code editor drawn on a canvas
+    var SW = 1200, SH = 760, cv = document.createElement('canvas'); cv.width = SW; cv.height = SH;
+    var cx = cv.getContext('2d'), tex = new T.CanvasTexture(cv);
+    tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    var screen = new T.Mesh(new T.PlaneGeometry(2.46, 1.558), new T.MeshBasicMaterial({ map: tex, toneMapped: false }));
+    screen.position.set(0, 0.87, 0.045); lid.add(screen);
+
+    var cT = '#8EA2FF', cA = '#52D6EC', cS = '#4ADE93', cW = '#FFFFFF', cP = '#8794B8';
+    var CODE = [
+      [['<!doctype html>', cP]],
+      [['<html ', cT], ['lang', cA], ['=', cP], ['"en"', cS], ['>', cT]],
+      [['  <title>', cT], ['Your Business', cW], ['</title>', cT]],
+      [['  <body>', cT]],
+      [['    <h1>', cT], ['Welcome', cW], ['</h1>', cT]],
+      [['    <a ', cT], ['href', cA], ['=', cP], ['"/contact"', cS], ['>', cT]],
+      [['      Get a quote', cW]],
+      [['    </a>', cT]],
+      [['  </body>', cT]],
+      [['</html>', cT]]
+    ];
+    var TOTAL = CODE.reduce(function (n, l) { return n + l.reduce(function (m, t) { return m + t[0].length; }, 0); }, 0);
+    var MONO = '"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace', shown = '';
+    function editor(n, caret) {
+      cx.fillStyle = '#111B36'; cx.fillRect(0, 0, SW, SH);
+      cx.fillStyle = '#1B2850'; cx.fillRect(0, 0, SW, 74);
+      ['#F2708A', '#F5B94A', '#00D26A'].forEach(function (c, i) { cx.fillStyle = c; cx.beginPath(); cx.arc(44 + i * 38, 37, 11, 0, 7); cx.fill(); });
+      cx.textBaseline = 'middle'; cx.textAlign = 'left';
+      cx.fillStyle = '#C7D2F2'; cx.font = '500 28px ' + MONO; cx.fillText('index.html', 180, 39);
+      cx.font = '500 41px ' + MONO;
+      var cw = cx.measureText('0').width, left = n;
+      for (var l = 0; l < CODE.length; l++) {
+        var y = 126 + l * 63, x = 112;
+        cx.fillStyle = '#4C5B86'; cx.fillText(String(l + 1), l > 8 ? 24 : 48, y);
+        if (left <= 0) continue;
+        for (var k = 0; k < CODE[l].length && left > 0; k++) {
+          var t = CODE[l][k][0].slice(0, left); left -= t.length;
+          cx.fillStyle = CODE[l][k][1]; cx.fillText(t, x, y); x += t.length * cw;
+        }
+        if (left <= 0 && caret) { cx.fillStyle = '#00D26A'; cx.fillRect(x + 4, y - 24, 5, 48); }
+      }
+      tex.needsUpdate = true;
+    }
+    function live2(p) {
+      editor(TOTAL, false);
+      // green circle opens from the centre, then the tick and address appear
+      cx.save(); cx.beginPath(); cx.arc(SW / 2, SH / 2, p * 760, 0, 7); cx.clip();
+      cx.fillStyle = '#3B5BF5'; cx.fillRect(0, 0, SW, SH);
+      cx.fillStyle = '#FFFFFF'; cx.beginPath(); cx.arc(SW / 2, 250, 98, 0, 7); cx.fill();
+      cx.strokeStyle = '#00B85C'; cx.lineWidth = 24; cx.lineCap = cx.lineJoin = 'round';
+      cx.beginPath(); cx.moveTo(SW / 2 - 44, 254); cx.lineTo(SW / 2 - 12, 286); cx.lineTo(SW / 2 + 46, 218); cx.stroke();
+      cx.textAlign = 'center'; cx.fillStyle = '#FFFFFF';
+      cx.font = '800 84px "Inter Tight", Inter, sans-serif'; cx.fillText('Your website is live', SW / 2, 432);
+      cx.font = '500 46px ' + MONO; cx.fillStyle = '#DDE5FF'; cx.fillText('www.yourbusiness.in', SW / 2, 530);
+      cx.restore(); tex.needsUpdate = true;
+    }
+    // type · live (fits the 3s slide; repeats every 7s if the visitor stays)
+    function screenAt(time) {
+      if (reduce) { if (shown !== 'r') { shown = 'r'; editor(TOTAL, false); } return; }
+      var t = time % 7, key;
+      if (t < 1.15) { var n = Math.min(TOTAL, Math.floor(Math.max(0, t - 0.05) / 0.95 * TOTAL / 4) * 4), c = n < TOTAL || Math.floor(time * 2) % 2 === 0; key = n + (c ? 'c' : ''); if (key !== shown) { shown = key; editor(n, c); } }
+      else { var p = Math.min(1, (t - 1.15) / 0.4); p = 1 - Math.pow(1 - p, 3); key = 'l' + p.toFixed(3); if (key !== shown) { shown = key; live2(p); } }
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { shown = ''; if (!raf) render(); });
+
+    // ---- mouse pointer in front of the screen
+    function solid(parent, pts, d, hex) {
+      var sh = new T.Shape(); pts.forEach(function (p, i) { if (i) sh.lineTo(p[0], p[1]); else sh.moveTo(p[0], p[1]); }); sh.closePath();
+      var g = new T.ExtrudeGeometry(sh, { depth: d, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 4 }); g.translate(0, 0, -d / 2);
+      return add(parent, g, hex, 0, 0, 0);
+    }
+    var ptr = new T.Group(); ptr.scale.setScalar(0.66); rig.add(ptr);
+    var pm = solid(ptr, [[0, 0], [0, -0.72], [0.17, -0.565], [0.29, -0.83], [0.42, -0.77], [0.305, -0.515], [0.53, -0.5]], 0.07, WHITE); pm.position.set(-0.2, 0.4, 0);
+
+    function fit() {
+      var w = stage.clientWidth, h = stage.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      var need = 2.24 / Math.tan(camera.fov * Math.PI / 360);
+      camera.position.set(0, 0, camera.aspect < 1.08 ? need * 1.08 / camera.aspect : need);
+      camera.updateProjectionMatrix();
+      if (reduce) render();
+    }
+
+    var tx = 0, ty = 0, mx = 0, my = 0;
+    stage.addEventListener('pointermove', function (e) {
+      var r = stage.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width) * 2 - 1; ty = ((e.clientY - r.top) / r.height) * 2 - 1;
+    });
+    stage.addEventListener('pointerleave', function () { tx = 0; ty = 0; });
+
+    var time = 0, raf = 0, seen = true, last = 0, awake = false;
+    function render() {
+      mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
+      rig.rotation.set(0.36 + my * 0.07, -0.34 + Math.sin(time * 0.35) * 0.12 + mx * 0.2, 0);
+      rig.position.set(0, -0.56, 0);
+      ptr.position.set(1.12 + Math.sin(time * 0.9) * 0.06, 0.6 + Math.sin(time * 1.4) * 0.05, 0.1); ptr.rotation.y = 0.35;
+      screenAt(time);
+      renderer.render(scene, camera);
+    }
+    function live() { return seen && !document.hidden && !stage.__dbhRest && awake; }
+    function loop(now) {
+      raf = 0;
+      if (!live()) return;
+      time += Math.min((now - last) / 1000, 0.05); last = now;
+      render();
+      raf = requestAnimationFrame(loop);
+    }
+    function start() {
+      if (reduce) return render();
+      if (!raf && live()) { last = performance.now(); raf = requestAnimationFrame(loop); }
+    }
+    fit(); render();
+    if (window.ResizeObserver) new ResizeObserver(function () { fit(); if (!raf) render(); }).observe(stage);
+    else window.addEventListener('resize', fit);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; start(); }, { threshold: 0.01 }).observe(stage);
+    document.addEventListener('visibilitychange', start);
+    stage.addEventListener('dbh:wake', function () { awake = true; start(); });
+    stage.addEventListener('dbh:reset', function () { awake = false; time = 0; shown = ''; render(); });
+    if (slide.classList.contains('is-active')) awake = true;
+    start();
+  }
+
+  // Three.js is already loaded for the globe; wait for it
+  var tries = 0;
+  (function wait() {
+    if (window.THREE) { try { init(); } catch (e) { console.warn('Digibeat hero: 3D laptop failed to start', e); } return; }
+    if (tries++ < 150) setTimeout(wait, 100);
+  })();
 })();
 </script>
 <!-- END HERO -->
@@ -1862,7 +2266,7 @@ body { overflow-x: clip !important; }
 .hp-cl__rows:hover .hp-cl__row { animation-play-state: paused; }
 .hp-cl__tile { flex: 0 0 auto; display: grid; place-items: center; width: clamp(180px, 16vw, 240px); aspect-ratio: 16 / 9; padding: 12px 16px; border-radius: 22px; background: #111111; border: 1px solid rgba(255,255,255,.08); transition: border-color .4s ease, background .4s ease, transform .5s var(--hp-ease); }
 .hp-cl__tile:hover { background: #17171C; border-color: rgba(165,180,252,.45); transform: translateY(-4px); }
-.hp-cl__tile img { width: auto; height: auto; max-width: 92%; max-height: 82%; object-fit: contain; transform: scale(var(--hp-s, 1)); }
+.hp-cl__tile img { width: auto; height: auto; max-width: 92%; max-height: 82%; object-fit: contain; }
 
 /* ===================================================================
    8. FAQ — 2-column Accordion (5 left, 5 right)
@@ -1916,29 +2320,9 @@ body { overflow-x: clip !important; }
 
 
 
-  .hp-cl__rows { gap: 10px; }
-  .hp-cl__row { gap: 10px; }
-  .hp-cl__tile {
-    width: clamp(130px, 38vw, 180px);
-    aspect-ratio: 16 / 9;
-    border-radius: 14px;
-    padding: 10px 14px;
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    overflow: visible;
-  }
-  .hp-cl__tile img {
-    width: auto;
-    height: auto;
-    max-width: 88%;
-    max-height: 78%;
-    object-fit: contain;
-    transform: scale(calc(var(--hp-s, 1) * 0.75));
-    display: block;
-  }
+  .hp-cl__tile { width: 150px; border-radius: 14px; padding: 8px 10px; }
+  .hp-cl__rows { gap: 12px; }
+  .hp-cl__row { gap: 12px; }
 
 
   .hp-ab2__list li { padding: 18px; gap: 14px; }
@@ -2296,6 +2680,49 @@ body { overflow-x: clip !important; }
   .hp-hcards::-webkit-scrollbar { display: none; }
   .hp-hcards .dbh-card-pos { position: static; display: block !important; flex: 0 0 80%; scroll-snap-align: start; }
   .hp-hcards .dbh-card { width: auto !important; height: 100%; animation: none; }
+}
+
+/* ---------- hero slider on tablets: both slides share one layout, sized to fit the screen ---------- */
+@media (min-width: 641px) and (max-width: 1240px) {
+  .dbh-hero .dbh-slide { align-items: stretch; }
+  .dbh-hero .dbh-wrap { display: flex; padding: 28px 32px 12px; }
+  .dbh-hero .dbh-grid { width: 100%; }
+  .dbh-hero .dbh-copy { padding: 0; }
+  .dbh-hero .dbh-title { text-wrap: balance; }
+  .dbh-hero .dbh-btn { font-size: 15px; padding: 14px 20px; min-height: 48px; }
+  .dbh-hero .dbh-features { margin-top: 0; padding-top: 16px; gap: 8px 18px; }
+  .dbh-hero .dbh-card-pos--a .dbh-card { transform-origin: 0 0; }
+  .dbh-hero .dbh-card-pos--b .dbh-card { transform-origin: 100% 0; }
+  .dbh-hero .dbh-card-pos--c .dbh-card { transform-origin: 0 100%; }
+  .dbh-hero .dbh-build .dbh-card-pos--b .dbh-card { transform-origin: 100% 100%; }
+  .dbh-hero .dbh-ecg, .dbh-hero .dbh-ecg svg { height: 56px; }
+}
+/* portrait: centred text, graphic below */
+@media (min-width: 641px) and (max-width: 899px), (min-width: 900px) and (max-width: 1100px) and (orientation: portrait) {
+  .dbh-hero .dbh-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 20px; align-items: end; }
+  .dbh-hero .dbh-copy { align-items: center; align-self: start; text-align: center; gap: 18px; }
+  .dbh-hero .dbh-title, .dbh-hero .dbh-copy h2.dbh-title { font-size: clamp(38px, 5.7vw, 58px); line-height: 1.05; max-width: 820px; }
+  .dbh-hero .dbh-sub { font-size: 17px; line-height: 1.55; max-width: 620px; }
+  .dbh-hero .dbh-ctas { align-items: center; gap: 12px; }
+  .dbh-hero .dbh-btns, .dbh-hero .dbh-features { justify-content: center; }
+  .dbh-hero .dbh-stage { height: clamp(400px, 52vw, 580px); }
+  .dbh-hero .dbh-card { scale: .84; }
+  .dbh-hero .dbh-card-pos--a { top: 2%; left: 0; }
+  .dbh-hero .dbh-card-pos--b { right: 0; }
+  .dbh-hero .dbh-card-pos--c { left: 0; bottom: 3%; }
+}
+/* landscape: text and graphic side by side */
+@media (min-width: 900px) and (max-width: 1240px) and (orientation: landscape), (min-width: 1101px) and (max-width: 1240px) {
+  .dbh-hero .dbh-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+  .dbh-hero .dbh-copy { align-self: start; gap: 18px; padding-top: 12px; }
+  .dbh-hero .dbh-title, .dbh-hero .dbh-copy h2.dbh-title { font-size: clamp(38px, 4.1vw, 50px); line-height: 1.04; }
+  .dbh-hero .dbh-sub { font-size: 16.5px; line-height: 1.55; }
+  .dbh-hero .dbh-stage { height: clamp(480px, 47vw, 560px); }
+  .dbh-hero .dbh-card { scale: .78; }
+  .dbh-hero .dbh-legend { bottom: 0; right: 0; gap: 10px; font-size: 10px; }
+  .dbh-hero .dbh-card-pos--a { top: 0; left: 0; }
+  .dbh-hero .dbh-card-pos--b { right: 0; }
+  .dbh-hero .dbh-card-pos--c { left: 0; bottom: 4%; }
 }
 </style>
 
@@ -3325,32 +3752,11 @@ $hp_works_total = str_pad(count($hp_works), 2, '0', STR_PAD_LEFT);
      6. CLIENTS — black band, moving logo rows
      ========================================================= -->
 <?php
-$hp_logo_scales = [
-    'zeee.webp'     => 1.35,
-    'markaz.webp'   => 1.80,
-    'utthan.webp'   => 1.55,
-    'bmh.webp'      => 2.80,
-    'edhini.webp'   => 2.80,
-    'bmc.webp'      => 2.60,
-    'dralk.webp'    => 2.50,
-    'prime.webp'    => 1.80,
-    'gulf.webp'     => 2.50,
-    'medichem.webp' => 2.80,
-    'drsame.webp'   => 2.70,
-    'guru.webp'     => 2.70,
-    'sreen.webp'    => 2.75,
-    'hulul.webp'    => 2.80,
-    'ayoobi.webp'   => 2.60,
-    'elite.webp'    => 2.80,
-    'ph7.webp'      => 2.20,
-    'avp.webp'      => 1.95,
-    'tree.webp'     => 2.80,
-    'jajini.webp'   => 2.80,
-];
-$hp_get_logo_scale = function ($logo_url) use ($hp_logo_scales) {
-    $fn = basename(parse_url($logo_url, PHP_URL_PATH));
-    $s = $hp_logo_scales[$fn] ?? 1.80;
-    return ' style="--hp-s:' . $s . ';"';
+$hp_logo_style = function ($logo) {
+    $filename = basename($logo);
+    if ($filename === 'sreen.webp') return ' style="transform: scale(1.4);"';
+    if ($filename === 'guru.webp')  return ' style="transform: scale(1.3);"';
+    return '';
 };
 ?>
 <section class="hp-sec hp-cl" id="clients" aria-labelledby="cl-title">
@@ -3366,7 +3772,7 @@ $hp_get_logo_scale = function ($logo_url) use ($hp_logo_scales) {
     <div class="hp-cl__row<?php echo $hi ? ' hp-cl__row--rev' : ''; ?>">
       <?php for ($copy = 0; $copy < 2; $copy++): foreach ($half as $c): ?>
         <div class="hp-cl__tile"<?php echo $copy ? ' aria-hidden="true"' : ''; ?> title="<?php echo htmlspecialchars($c['name']); ?>">
-          <img src="<?php echo htmlspecialchars($c['logo']); ?>" alt="<?php echo $copy ? '' : htmlspecialchars($c['name']); ?>" loading="lazy"<?php echo $hp_get_logo_scale($c['logo']); ?>>
+          <img src="<?php echo htmlspecialchars($c['logo']); ?>" alt="<?php echo $copy ? '' : htmlspecialchars($c['name']); ?>" loading="lazy"<?php echo $hp_logo_style($c['logo']); ?>>
         </div>
       <?php endforeach; endfor; ?>
     </div>
@@ -3974,8 +4380,7 @@ $hp_faq_right = array_slice($hp_faq, 5, 5);
 
   /* hero (phones): the three story cards move into a swipe row under the globe */
   (function heroCards() {
-    var stage = document.querySelector('.dbh-stage');
-    if (!stage) return;
+    $$('.dbh-stage').forEach(function (stage) {
     var cards = Array.prototype.slice.call(stage.querySelectorAll('.dbh-card-pos'));
     if (!cards.length) return;
     var row = document.createElement('div'); row.className = 'hp-hcards';
@@ -3992,6 +4397,7 @@ $hp_faq_right = array_slice($hp_faq, 5, 5);
     place();
     if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
     dragScroll(row);
+    });
   })();
 
   ['.hp-cs__viewport', '.hp-in__grid'].forEach(function (s) { dragScroll(document.querySelector(s)); });

@@ -668,7 +668,7 @@ if (!function_exists('db_is_active_wp')) {
             <li><a href="<?php echo esc_url(home_url('/healthcare/hospitals/')); ?>">Hospitals</a></li>
             <li><a href="<?php echo esc_url(home_url('/healthcare/clinics/')); ?>">Clinics &amp; Doctors</a></li>
             <li><a href="<?php echo esc_url(home_url('/healthcare/ayurveda/')); ?>">Ayurveda &amp; Homoeopathy</a></li>
-            <li><a href="<?php echo esc_url(home_url('/healthcare-industries/')); ?>">Other Industries</a></li>
+            <!-- <li><a href="<?php echo esc_url(home_url('/healthcare-industries/')); ?>">Other Industries</a></li> -->
           </ul>
         </li>
 
